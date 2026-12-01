@@ -1,5 +1,5 @@
 {
-  "name": "SIRA · Terraço Gastronomia",
+  "name": "SIRA",
   "short_name": "SIRA",
   "description": "Sistema Integrado de Rotinas Administrativas",
   "lang": "pt-BR",
@@ -9,7 +9,7 @@
   "background_color": "#111827",
   "theme_color": "#111827",
   "icons": [
-    { "src": "icones/sira-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icones/sira-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+    { "src": "icones/sira-192-v2.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icones/sira-512-v2.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
   ]
 }
