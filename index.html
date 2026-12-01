@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SIRA</title>
+<meta name="description" content="SIRA · Sistema Integrado de Rotinas Administrativas · Terraço Gastronomia">
+<meta name="theme-color" content="#111827">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="icones/sira-192.png">
+<link rel="apple-touch-icon" href="icones/sira-192.png">
+<script>
+  // Aberto pelo app instalado: vai direto para o SIRA.
+  var SIRA = 'https://script.google.com/macros/s/AKfycbxdmxKh-8mU0MKLHLWBOPwBd0iNfAyFBQInRKEA47VZbOID7tfLQoF43yAOy4sBXcWmlA/exec';
+  var comoApp = /[?&]app=1/.test(location.search) || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+  if (comoApp) location.replace(SIRA);
+</script>
+<style>
+  :root { color-scheme: light dark; --fundo: #111827; --cartao: #1F2937; --texto: #F8FAFC; --texto2: #CBD5E1; --azul: #3B9BFF; --borda: #334155; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px 16px;
+         background: radial-gradient(circle at 30% 10%, #1F2937 0%, #111827 55%, #0B1220 100%); color: var(--texto);
+         font: 16px/1.5 "Segoe UI", Inter, Arial, sans-serif; }
+  .caixa { width: 100%; max-width: 460px; text-align: center; }
+  .logo { width: 112px; height: 112px; border-radius: 26px; box-shadow: 0 12px 40px rgba(0,0,0,.45); }
+  h1 { margin: 18px 0 4px; font-size: 28px; letter-spacing: .5px; }
+  .sub { color: var(--texto2); margin: 0 0 26px; }
+  .bt { display: block; width: 100%; padding: 15px 18px; border-radius: 12px; border: 0; font: 600 17px "Segoe UI", Arial, sans-serif; cursor: pointer; text-decoration: none; }
+  .pri { background: var(--azul); color: #fff; }
+  .sec { background: transparent; color: var(--texto); border: 1.5px solid var(--borda); margin-top: 12px; }
+  .passos { text-align: left; background: var(--cartao); border: 1px solid var(--borda); border-radius: 14px; padding: 16px 18px; margin-top: 22px; color: var(--texto2); font-size: 15px; }
+  .passos b { color: var(--texto); }
+  .passos ol { margin: 8px 0 0; padding-left: 20px; }
+  .ok { display: none; background: #064E3B; color: #D1FAE5; border-radius: 12px; padding: 14px; margin-top: 16px; }
+  .rod { margin-top: 26px; font-size: 12.5px; color: #64748B; }
+</style>
+</head>
+<body>
+<main class="caixa">
+  <img class="logo" src="icones/sira-512.png" alt="SIRA">
+  <h1>SIRA</h1>
+  <p class="sub">Sistema Integrado de Rotinas Administrativas<br>Terraço Gastronomia</p>
+
+  <button class="bt pri" id="instalar" hidden>Instalar o SIRA neste computador</button>
+  <a class="bt sec" id="abrir" href="#">Abrir o SIRA no navegador</a>
+  <div class="ok" id="ok">Pronto! O SIRA foi instalado e aparece na Área de Trabalho e no menu Iniciar, com o logo.</div>
+
+  <div class="passos" id="passos">
+    <b>Como instalar (Google Chrome no computador)</b>
+    <ol>
+      <li>Clique em <b>Instalar o SIRA neste computador</b>, acima. Se o botão não aparecer, clique no ícone de instalar no canto direito da barra de endereço, ou nos <b>3 pontinhos (⋮)</b> › <b>Transmitir, salvar e compartilhar</b> › <b>Instalar SIRA</b>.</li>
+      <li>Confirme em <b>Instalar</b>.</li>
+      <li>Na primeira vez, entre com a sua conta Google cadastrada no SIRA.</li>
+    </ol>
+  </div>
+  <div class="rod">Uso interno do Terraço Gastronomia. O acesso exige usuário cadastrado no SIRA.</div>
+</main>
+<script>
+  document.getElementById('abrir').href = SIRA;
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () { });
+  var pedido = null, bt = document.getElementById('instalar');
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); pedido = e; bt.hidden = false; });
+  bt.addEventListener('click', function () { if (!pedido) return; pedido.prompt(); pedido.userChoice.then(function () { pedido = null; bt.hidden = true; }); });
+  window.addEventListener('appinstalled', function () { bt.hidden = true; document.getElementById('ok').style.display = 'block'; });
+</script>
+</body>
+</html>
